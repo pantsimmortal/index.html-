@@ -1,0 +1,195 @@
+html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>BEM VINDOS AO SITE</title>
+    <style>
+        /* Reset de estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #a1c4fd, #c2e9fb); /* Gradiente suave para o fundo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .scene {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            height: 60vh;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Estilos para o dragão */
+        .dragon {
+            position: absolute;
+            bottom: 20%;
+            left: -200px; /* Começa fora da cena */
+            width: 150px;
+            height: 150px;
+            animation: fly 10s linear infinite;
+            z-index: 2;
+        }
+
+        /* Animação de voo do dragão */
+        @keyframes fly {
+            0% { left: -200px; bottom: 20%; transform: scale(1) rotate(0deg); }
+            25% { left: 25%; bottom: 50%; transform: scale(1.2) rotate(-10deg); }
+            50% { left: 50%; bottom: 60%; transform: scale(1.2) rotate(10deg); }
+            75% { left: 75%; bottom: 50%; transform: scale(1.2) rotate(-10deg); }
+            100% { left: 100%; bottom: 20%; transform: scale(1) rotate(0deg); }
+        }
+
+        /* Representação da captura */
+        .capture-net {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 150px solid rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            animation: capture 10s linear infinite;
+            z-index: 1;
+        }
+
+        /* Animação de captura sincronizada com o voo do dragão */
+        @keyframes capture {
+            0% { opacity: 0; }
+            45% { opacity: 0; }
+            50% { opacity: 1; }
+            55% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Estilos para as plantas */
+        .plants {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 20px 0;
+        }
+
+        .plant {
+            width: 50px;
+            height: 120px;
+            background: linear-gradient(to top, #e67e22, #f39c12); /* Gradiente laranja para as plantas */
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            animation: sway 3s infinite ease-in-out;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Folhas das plantas */
+        .plant::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background: #27ae60; /* Verde para as folhas */
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Animação de balanceio para as plantas */
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 700px) {
+            .scene {
+                height: 50vh;
+            }
+            .dragon {
+                width: 100px;
+                height: 100px;
+            }
+            .capture-net {
+                border-bottom: 100px solid rgba(255, 255, 255, 0.7);
+            }
+            .plant {
+                width: 40px;
+                height: 90px;
+            }
+            .plant::before {
+                width: 50px;
+                height: 50px;
+                top: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Dragão Verde e Plantas Laranjas</h1>
+    <div class="scene">
+        <!-- Rede de Captura -->
+        <div class="capture-net"></div>
+
+        <!-- SVG do Dragão Verde -->
+        <svg class="dragon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <g>
+                <!-- Corpo do Dragão -->
+                <path d="M256,48c-70.7,0-128,57.3-128,128s57.3,128,128,128s128-57.3,128-128S326.7,48,256,48z" fill="#27ae60"/>
+                <!-- Asa Esquerda -->
+                <path d="M144,160c-50,30-80,80-80,130s30,100,80,130" fill="none" stroke="#1e8449" stroke-width="20" stroke-linecap="round"/>
+                <!-- Asa Direita -->
+                <path d="M368,160c50,30,80,80,80,130s-30,100-80,130" fill="none" stroke="#1e8449" stroke-width="20" stroke-linecap="round"/>
+                <!-- Olho Direito -->
+                <circle cx="190" cy="150" r="10" fill="#ffffff"/>
+                <!-- Olho Esquerdo -->
+                <circle cx="322" cy="150" r="10" fill="#ffffff"/>
+                <!-- Pupilas -->
+                <circle cx="192" cy="150" r="5" fill="#000000"/>
+                <circle cx="324" cy="150" r="5" fill="#000000"/>
+                <!-- Cauda -->
+                <path d="M256,276c60,20,110,70,130,130" stroke="#27ae60" stroke-width="15" fill="none" stroke-linecap="round"/>
+            </g>
+        </svg>
+
+        <!-- Plantas Laranjas -->
+        <div class="plants">
+            <div class="plant"></div>
+            <div class="plant"></div>
+            <div class="plant"></div>
+            <div class="plant"></div>
+            <div class="plant"></div>
+        </div>
+    </div> 
+-->
+
+</body>
+</html><html lang=pt-br> <head> <meta charset=UTF-8 /> <title>Meu Pau no Teu Cu</title> <link rel=stylesheet href=style.css /> </head> <body>
+<audio id="roar" src="roar.mp3"></audio>
